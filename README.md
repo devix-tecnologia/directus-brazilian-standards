@@ -1,5 +1,12 @@
 # Directus Brazilian Standards
 
+> **Fork da Devix.** Este pacote, `@devix-tecnologia/directus-brazilian-standards`, é o
+> [`directus-brazilian-standards`](https://github.com/brunribeiro/directus-brazilian-standards) de Bruno Ribeiro
+> com a correção da interface de moeda proposta em
+> [brunribeiro/directus-brazilian-standards#2](https://github.com/brunribeiro/directus-brazilian-standards/pull/2).
+> Quando a correção for publicada no original, prefira o original.
+
+
 Bundle de extensões para padrões brasileiros no Directus, com interfaces e displays para:
 
 - Moeda (BRL)

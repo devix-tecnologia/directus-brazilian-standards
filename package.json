@@ -1,7 +1,7 @@
 {
-	"name": "directus-brazilian-standards",
-	"version": "1.6.0",
-	"description": "Complete Brazilian formatting extensions for Directus - Currency (BRL), Postal Codes (CEP), Tax IDs (CPF/CNPJ), and Phone Numbers with interfaces and displays",
+	"name": "@devix-tecnologia/directus-brazilian-standards",
+	"version": "1.7.0",
+	"description": "Fork da Devix do directus-brazilian-standards (moeda corrigida): formatação brasileira para Directus - Moeda (BRL), CEP, CPF/CNPJ e telefone",
 	"keywords": [
 		"directus",
 		"directus-extension",
@@ -39,11 +39,11 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/brunribeiro/directus-brazilian-standards.git"
+		"url": "git+https://github.com/devix-tecnologia/directus-brazilian-standards.git"
 	},
-	"homepage": "https://github.com/brunribeiro/directus-brazilian-standards#readme",
+	"homepage": "https://github.com/devix-tecnologia/directus-brazilian-standards#readme",
 	"bugs": {
-		"url": "https://github.com/brunribeiro/directus-brazilian-standards/issues"
+		"url": "https://github.com/devix-tecnologia/directus-brazilian-standards/issues"
 	},
 	"type": "module",
 	"files": [
@@ -133,6 +133,7 @@
 		"node": ">=18.0.0"
 	},
 	"publishConfig": {
-		"access": "public"
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
 	}
 }
