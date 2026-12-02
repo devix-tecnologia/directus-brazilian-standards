@@ -133,8 +133,11 @@ describe('isValidCPFOrCNPJ', () => {
 		expect(isValidCPFOrCNPJ(wrong)).toBe(false);
 	});
 
-	it('refuses what the value object refuses, such as 123.456.789-09', () => {
-		expect(isValidCPFOrCNPJ('12345678909')).toBe(false);
+	it('takes 123.456.789-09, whose check digits are valid', () => {
+		expect(isValidCPFOrCNPJ('12345678909')).toBe(true);
+	});
+
+	it('refuses repeated digits', () => {
 		expect(isValidCPFOrCNPJ('00000000000')).toBe(false);
 	});
 
@@ -150,13 +153,10 @@ describe('isValidCPFOrCNPJ', () => {
 		expect(kindOfCPFOrCNPJ('123')).toBeNull();
 	});
 
-	// The Receita Federal, in its technical note on the alphanumeric CNPJ,
-	// computes the check digits of the alphanumeric CNPJ with the ASCII code of
-	// each character minus 48 (A = 17), and gives 12.ABC.345/01DE-35 as its
-	// example. @devix-tecnologia/value-objects 2.6.0 uses A = 10 and refuses it.
-	// The rule is fixed in the value object; when it is, this test fails and
-	// becomes a plain `it`.
-	it.fails('takes the example of the Receita Federal, 12.ABC.345/01DE-35', () => {
+	// The example of the Receita Federal's technical note on the alphanumeric
+	// CNPJ (check digits by the ASCII code minus 48, A = 17); the value object
+	// follows it since 2.6.1.
+	it('takes the example of the Receita Federal, 12.ABC.345/01DE-35', () => {
 		expect(isValidCPFOrCNPJ('12.ABC.345/01DE-35')).toBe(true);
 	});
 });
@@ -172,7 +172,7 @@ describe('maskCPFOrCNPJ', () => {
 describe('separate CPF and CNPJ validators', () => {
 	it('also follow the value object', () => {
 		expect(formatters.isValidCPF(CPF)).toBe(true);
-		expect(formatters.isValidCPF('12345678909')).toBe(false);
+		expect(formatters.isValidCPF('12345678909')).toBe(true);
 		expect(formatters.isValidCPF(CNPJ)).toBe(false);
 		expect(formatters.isValidCNPJ(CNPJ)).toBe(true);
 		expect(formatters.isValidCNPJ('11222333000182')).toBe(false);

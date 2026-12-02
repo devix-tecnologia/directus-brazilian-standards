@@ -7,19 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-02
+
+### Changed
+- Depends on `@devix-tecnologia/value-objects` `^2.6.2`, which fixes the check digits of the alphanumeric CNPJ (ASCII code minus 48, so the example of the Receita Federal, `12.ABC.345/01DE-35`, is valid), the Mercosul plate formatted without hyphen, and the CPF `123.456.789-09`, whose check digits are valid and which is no longer refused.
+- The test of the Receita Federal example is a plain `it` now; the known issue of 1.9.0 is gone.
+
 ## [1.9.0] - 2026-12-02
 
 ### Changed
 - **CPF or CNPJ by the value object of the Devix.** `brazilian-cpf-cnpj` and `brazilian-cpf-cnpj-display` now validate, format and normalize through `CpfCnpj` of `@devix-tecnologia/value-objects` (new dependency, `^2.6.0`, bundled into `dist/app.js`). What a valid CPF or CNPJ is lives there only: when the value object changes, a new build of this extension follows it. The helpers moved to `src/utils/cpf-cnpj.ts` (still exported by `formatters.ts`), and `parseCPFOrCNPJ` gives the `CpfCnpj` itself.
-- The display formats a valid document only; an invalid one appears as stored, so a badly typed document is not hidden behind a format. `123.456.789-09` and repeated digits are refused, as the value object refuses them.
+- The display formats a valid document only; an invalid one appears as stored, so a badly typed document is not hidden behind a format. Repeated digits are refused, as the value object refuses them (`123.456.789-09` was refused too in 1.9.0, until value-objects 2.6.2).
 - `isValidCPF` and `isValidCNPJ`, used by the separate CPF and CNPJ interfaces, also ask the value object.
 
 ### Added
 - **Alphanumeric CNPJ (2026)** in the CPF or CNPJ interface and display: the field takes letters in the first 12 characters (digits only in the check digits), shows them in upper case, becomes a CNPJ at the first letter and stores the 14 characters without punctuation. The privacy mask hides letters too.
 - Unit tests for the alphanumeric CNPJ; the valid example of the tests is asked from the value object, not repeated here.
-
-### Known issue
-- `@devix-tecnologia/value-objects` 2.6.0 computes the check digits of the alphanumeric CNPJ with A = 10, while the Receita Federal uses the ASCII code minus 48 (A = 17): its example `12.ABC.345/01DE-35` is refused, and `12.ABC.345/6780-41` is accepted. The fix belongs in the value object; an `it.fails` test records it and will fail once the value object is fixed.
 
 ### Next steps
 - The separate `brazilian-cnpj` interface and display still keep digits only (mask, display and the CNPJ.ws lookup, which takes a numeric CNPJ), so they do not take the alphanumeric CNPJ yet; only their validation moved to the value object. The separate CPF and CNPJ displays still format by themselves.

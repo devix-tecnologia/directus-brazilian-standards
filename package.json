@@ -1,6 +1,6 @@
 {
 	"name": "@devix-tecnologia/directus-brazilian-standards",
-	"version": "1.9.0",
+	"version": "1.9.1",
 	"description": "Fork da Devix do directus-brazilian-standards (moeda corrigida): formatação brasileira para Directus - Moeda (BRL), CEP, CPF/CNPJ (também num campo só) e telefone",
 	"keywords": [
 		"directus",
@@ -147,6 +147,6 @@
 		"registry": "https://registry.npmjs.org/"
 	},
 	"dependencies": {
-		"@devix-tecnologia/value-objects": "^2.6.0"
+		"@devix-tecnologia/value-objects": "^2.6.2"
 	}
 }

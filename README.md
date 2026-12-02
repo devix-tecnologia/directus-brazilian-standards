@@ -95,7 +95,6 @@ Para o campo que guarda um ou outro (quem paga pode ser pessoa ou empresa).
 - Validação, formatação e normalização pelo objeto de valor `CpfCnpj` de [`@devix-tecnologia/value-objects`](https://www.npmjs.com/package/@devix-tecnologia/value-objects): o que é um CPF ou CNPJ válido, inclusive o CNPJ alfanumérico de 2026, fica num lugar só. A dependência vai empacotada no `dist/app.js`.
 - Interface: `Brazilian CPF or CNPJ` — formata como CPF até 11 dígitos e vira CNPJ a partir do 12º caractere ou da primeira letra; aceita letras nos 12 primeiros caracteres do CNPJ (os dígitos verificadores são sempre números) e as mostra em maiúscula; guarda os 11 ou 14 caracteres sem pontuação e valida pelo objeto de valor
 - Exibição: `Brazilian CPF or CNPJ` — formata o documento válido como o objeto de valor (`529.982.247-25`, `11.222.333/0001-81`, `12.ABC.345/01DE-..`); o inválido aparece como foi guardado, para não esconder um documento mal informado. Aceita o valor com ou sem pontuação. Opção `mask_digits` para esconder dígitos e letras.
-- Limitação conhecida: a versão 2.6.0 do objeto de valor calcula os dígitos verificadores do CNPJ alfanumérico com A = 10, e a Receita Federal usa o código ASCII menos 48 (A = 17); o exemplo da Receita, `12.ABC.345/01DE-35`, é recusado. A correção é no objeto de valor.
 - As interfaces e exibições separadas de CPF e de CNPJ validam pelo mesmo objeto de valor, mas a de CNPJ ainda guarda só dígitos (não aceita o CNPJ alfanumérico).
 
 ### Telefone
