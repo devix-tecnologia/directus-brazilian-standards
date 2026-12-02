@@ -1,3 +1,8 @@
+import {
+	isValidCNPJByValueObject,
+	isValidCPFByValueObject,
+} from './cpf-cnpj';
+
 // Brazilian Currency Formatter
 export function formatBRLCurrency(value: string | number): string {
 	if (!value && value !== 0) return 'R$ 0,00';
@@ -79,32 +84,10 @@ export function formatCPF(value: string): string {
 		.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
 }
 
+/** Valid CPF, by the CpfCnpj value object of @devix-tecnologia/value-objects. */
 export function isValidCPF(cpf: string): boolean {
 	if (!cpf) return false;
-	const cleanCPF = cpf.replace(/\D/g, '');
-
-	if (cleanCPF.length !== 11 || /^(\d)\1{10}$/.test(cleanCPF)) {
-		return false;
-	}
-
-	let sum = 0;
-	for (let i = 0; i < 9; i++) {
-		sum += Number.parseInt(cleanCPF.charAt(i), 10) * (10 - i);
-	}
-	let digit1 = 11 - (sum % 11);
-	if (digit1 > 9) digit1 = 0;
-
-	sum = 0;
-	for (let i = 0; i < 10; i++) {
-		sum += Number.parseInt(cleanCPF.charAt(i), 10) * (11 - i);
-	}
-	let digit2 = 11 - (sum % 11);
-	if (digit2 > 9) digit2 = 0;
-
-	return (
-		digit1 === Number.parseInt(cleanCPF.charAt(9), 10) &&
-		digit2 === Number.parseInt(cleanCPF.charAt(10), 10)
-	);
+	return isValidCPFByValueObject(cpf);
 }
 
 export function cleanCPF(cpf: string): string {
@@ -131,42 +114,14 @@ export function formatCNPJ(value: string): string {
 		.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{1,2})/, '$1.$2.$3/$4-$5');
 }
 
+/**
+ * Valid CNPJ, by the CpfCnpj value object of @devix-tecnologia/value-objects.
+ * The separate CNPJ interface still keeps digits only, so it does not take the
+ * alphanumeric CNPJ yet; the CPF or CNPJ interface does.
+ */
 export function isValidCNPJ(cnpj: string): boolean {
 	if (!cnpj) return false;
-	const cleanCNPJ = cnpj.replace(/\D/g, '');
-
-	if (cleanCNPJ.length !== 14 || /^(\d)\1{13}$/.test(cleanCNPJ)) {
-		return false;
-	}
-
-	let size = cleanCNPJ.length - 2;
-	let numbers = cleanCNPJ.substring(0, size);
-	const digits = cleanCNPJ.substring(size);
-	let sum = 0;
-	let pos = size - 7;
-
-	for (let i = size; i >= 1; i--) {
-		sum += Number.parseInt(numbers.charAt(size - i), 10) * pos--;
-		if (pos < 2) pos = 9;
-	}
-
-	let result = sum % 11 < 2 ? 0 : 11 - (sum % 11);
-	if (result !== Number.parseInt(digits.charAt(0), 10)) {
-		return false;
-	}
-
-	size = size + 1;
-	numbers = cleanCNPJ.substring(0, size);
-	sum = 0;
-	pos = size - 7;
-
-	for (let i = size; i >= 1; i--) {
-		sum += Number.parseInt(numbers.charAt(size - i), 10) * pos--;
-		if (pos < 2) pos = 9;
-	}
-
-	result = sum % 11 < 2 ? 0 : 11 - (sum % 11);
-	return result === Number.parseInt(digits.charAt(1), 10);
+	return isValidCNPJByValueObject(cnpj);
 }
 
 export function cleanCNPJ(cnpj: string): string {
@@ -174,51 +129,19 @@ export function cleanCNPJ(cnpj: string): string {
 	return cnpj.replace(/\D/g, '');
 }
 
-// CPF or CNPJ Formatter (one field that holds either)
-/**
- * Formats a stored CPF or CNPJ by its number of digits: 11 is a CPF
- * (123.456.789-09), 14 is a CNPJ (12.345.678/0001-90). Anything else is
- * returned as given (trimmed), so a badly typed document is not hidden.
- */
-export function formatCPFOrCNPJ(value: string | null | undefined): string {
-	if (value === null || value === undefined) return '';
-	const text = String(value).trim();
-	const cleanValue = text.replace(/\D/g, '');
-
-	if (cleanValue.length === 11) return formatCPF(cleanValue);
-	if (cleanValue.length === 14) return formatCNPJ(cleanValue);
-
-	return text;
-}
-
-/**
- * Mask while typing: up to 11 digits it grows as a CPF, from the 12th digit on
- * it becomes a CNPJ.
- */
-export function formatCPFOrCNPJInput(value: string | null | undefined): string {
-	if (!value) return '';
-	const cleanValue = String(value).replace(/\D/g, '');
-
-	if (cleanValue.length === 0) return '';
-	if (cleanValue.length <= 11) return formatCPF(cleanValue);
-
-	return formatCNPJ(cleanValue);
-}
-
-export function isValidCPFOrCNPJ(value: string | null | undefined): boolean {
-	if (!value) return false;
-	const cleanValue = String(value).replace(/\D/g, '');
-
-	if (cleanValue.length === 11) return isValidCPF(cleanValue);
-	if (cleanValue.length === 14) return isValidCNPJ(cleanValue);
-
-	return false;
-}
-
-/** Masks every digit for privacy, keeping the punctuation of the document. */
-export function maskCPFOrCNPJ(value: string | null | undefined): string {
-	return formatCPFOrCNPJ(value).replace(/\d/g, '*');
-}
+// CPF or CNPJ (one field that holds either): see ./cpf-cnpj.ts, over the
+// CpfCnpj value object of @devix-tecnologia/value-objects.
+export {
+	formatCPFOrCNPJ,
+	formatCPFOrCNPJInput,
+	isValidCPFOrCNPJ,
+	kindOfCPFOrCNPJ,
+	maskCPFOrCNPJ,
+	normalizeCPFOrCNPJ,
+	normalizeCPFOrCNPJInput,
+	parseCPFOrCNPJ,
+} from './cpf-cnpj';
+export type { CPFOrCNPJKind } from './cpf-cnpj';
 
 // Phone Formatter
 export function formatPhone(value: string): string {

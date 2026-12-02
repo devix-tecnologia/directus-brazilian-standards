@@ -28,7 +28,15 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { formatCPFOrCNPJInput, isValidCPFOrCNPJ } from '../../utils/formatters';
+import {
+	CNPJ_LENGTH,
+	CPF_LENGTH,
+	type CPFOrCNPJKind,
+	formatCPFOrCNPJInput,
+	kindWhileTyping,
+	normalizeCPFOrCNPJInput,
+	parseCPFOrCNPJ,
+} from '../../utils/cpf-cnpj';
 
 interface Props {
 	value?: string | null;
@@ -56,7 +64,7 @@ const emit = defineEmits<Emits>();
 
 const hasError = ref(false);
 const errorMessage = ref('');
-const validKind = ref<'CPF' | 'CNPJ' | ''>('');
+const validKind = ref<CPFOrCNPJKind | ''>('');
 
 const shouldValidate = computed(() => {
 	if (typeof props.validate_document === 'boolean') return props.validate_document;
@@ -66,14 +74,24 @@ const shouldValidate = computed(() => {
 
 const displayValue = computed(() => formatCPFOrCNPJInput(props.value));
 
-const validateValue = (value: string | null | undefined): boolean => {
+const clearMessages = () => {
 	hasError.value = false;
 	errorMessage.value = '';
 	validKind.value = '';
+};
 
-	const cleanValue = (value ?? '').replace(/\D/g, '');
+/** A CPF is complete at 11 digits; a CNPJ (numeric or alphanumeric) at 14 characters. */
+const isComplete = (normalized: string): boolean =>
+	kindWhileTyping(normalized) === 'CPF'
+		? normalized.length === CPF_LENGTH
+		: normalized.length === CNPJ_LENGTH;
 
-	if (!cleanValue) {
+const validateValue = (value: string | null | undefined): boolean => {
+	clearMessages();
+
+	const normalized = normalizeCPFOrCNPJInput(value);
+
+	if (!normalized) {
 		if (props.required) {
 			hasError.value = true;
 			errorMessage.value = 'CPF ou CNPJ é obrigatório';
@@ -84,36 +102,35 @@ const validateValue = (value: string | null | undefined): boolean => {
 
 	if (!shouldValidate.value) return true;
 
-	if (cleanValue.length !== 11 && cleanValue.length !== 14) {
+	if (!isComplete(normalized)) {
 		hasError.value = true;
-		errorMessage.value = 'Informe 11 dígitos (CPF) ou 14 dígitos (CNPJ)';
+		errorMessage.value = 'Informe 11 dígitos (CPF) ou 14 caracteres (CNPJ)';
 		return false;
 	}
 
-	const kind = cleanValue.length === 11 ? 'CPF' : 'CNPJ';
+	// The CpfCnpj value object decides what a valid CPF or CNPJ is.
+	const document = parseCPFOrCNPJ(normalized);
 
-	if (!isValidCPFOrCNPJ(cleanValue)) {
+	if (!document) {
 		hasError.value = true;
-		errorMessage.value = `${kind} inválido`;
+		errorMessage.value = `${kindWhileTyping(normalized)} inválido`;
 		return false;
 	}
 
-	validKind.value = kind;
+	validKind.value = document.type as CPFOrCNPJKind;
 	return true;
 };
 
 const updateValue = (newValue: string) => {
-	const cleanValue = (newValue ?? '').replace(/\D/g, '').slice(0, 14);
+	const normalized = normalizeCPFOrCNPJInput(newValue);
 
-	if (!cleanValue) {
+	if (!normalized) {
 		emit('input', null);
-		hasError.value = false;
-		errorMessage.value = '';
-		validKind.value = '';
+		clearMessages();
 		return;
 	}
 
-	emit('input', cleanValue);
+	emit('input', normalized);
 };
 
 const onBlur = () => {
@@ -123,14 +140,12 @@ const onBlur = () => {
 watch(
 	() => props.value,
 	(newValue) => {
-		const cleanValue = (newValue ?? '').replace(/\D/g, '');
-		// Only complain while typing once the length can no longer grow into a valid document.
-		if (cleanValue.length === 11 || cleanValue.length >= 14 || !cleanValue) {
+		const normalized = normalizeCPFOrCNPJInput(newValue);
+		// Only complain while typing once the document is complete.
+		if (!normalized || isComplete(normalized)) {
 			validateValue(newValue);
 		} else {
-			hasError.value = false;
-			errorMessage.value = '';
-			validKind.value = '';
+			clearMessages();
 		}
 	}
 );

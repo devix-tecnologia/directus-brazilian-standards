@@ -1,12 +1,12 @@
 import { defineDisplay } from '@directus/extensions-sdk';
-import { formatCPFOrCNPJ } from '../../utils/formatters';
+import { formatCPFOrCNPJ } from '../../utils/cpf-cnpj';
 import DisplayComponent from './display.vue';
 
 export default defineDisplay({
 	id: 'brazilian-cpf-cnpj-display',
 	name: 'Brazilian CPF or CNPJ',
 	description:
-		'Display a CPF (123.456.789-01) or a CNPJ (12.345.678/0001-90) kept in the same field, by its number of digits',
+		'Display a CPF (529.982.247-25) or a CNPJ (11.222.333/0001-81, also alphanumeric) kept in the same field, formatted by the CpfCnpj value object',
 	icon: 'badge',
 	component: DisplayComponent,
 	handler: (value: unknown) =>
@@ -21,7 +21,7 @@ export default defineDisplay({
 			meta: {
 				width: 'half',
 				interface: 'boolean',
-				note: 'Show as ***.***.***-** or **.***.***/****-** for privacy',
+				note: 'Show as ***.***.***-** or **.***.***/****-** for privacy (letters of an alphanumeric CNPJ are hidden too)',
 			},
 			schema: {
 				default_value: false,

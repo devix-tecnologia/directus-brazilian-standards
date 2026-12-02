@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { formatCPFOrCNPJ, maskCPFOrCNPJ } from '../../utils/formatters';
+import { formatCPFOrCNPJ, maskCPFOrCNPJ } from '../../utils/cpf-cnpj';
 
 interface Props {
 	value?: string | null;

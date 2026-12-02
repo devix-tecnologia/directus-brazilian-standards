@@ -4,7 +4,8 @@ import InterfaceComponent from './interface.vue';
 export default defineInterface({
 	id: 'brazilian-cpf-cnpj',
 	name: 'Brazilian CPF or CNPJ',
-	description: 'One field for a CPF or a CNPJ, with formatting and validation by the number of digits',
+	description:
+		'One field for a CPF or a CNPJ (also the alphanumeric CNPJ), validated and formatted by the CpfCnpj value object of @devix-tecnologia/value-objects',
 	icon: 'badge',
 	component: InterfaceComponent,
 	types: ['string'],
@@ -53,7 +54,7 @@ export default defineInterface({
 			meta: {
 				width: 'half',
 				interface: 'boolean',
-				note: 'Valida os dígitos do CPF (11) ou do CNPJ (14)',
+				note: 'Valida o CPF (11 dígitos) ou o CNPJ (14 caracteres, numérico ou alfanumérico) pelo objeto de valor CpfCnpj',
 			},
 			schema: {
 				default_value: true,
