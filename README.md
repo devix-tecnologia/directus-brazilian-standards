@@ -13,6 +13,7 @@ Bundle de extensões para padrões brasileiros no Directus, com interfaces e dis
 - CEP
 - CPF
 - CNPJ
+- CPF ou CNPJ no mesmo campo
 - Telefone
 
 ## Funcionalidades
@@ -32,6 +33,7 @@ Bundle de extensões para padrões brasileiros no Directus, com interfaces e dis
 - `brazilian-cep`
 - `brazilian-cpf`
 - `brazilian-cnpj`
+- `brazilian-cpf-cnpj`
 - `brazilian-phone`
 
 ### Exibições
@@ -40,6 +42,7 @@ Bundle de extensões para padrões brasileiros no Directus, com interfaces e dis
 - `brazilian-cep-display`
 - `brazilian-cpf-display`
 - `brazilian-cnpj-display`
+- `brazilian-cpf-cnpj-display`
 - `brazilian-phone-display`
 
 ### Endpoint
@@ -83,6 +86,14 @@ Ou instale via Marketplace do Directus.
 - Tipo do campo: `string` (tamanho máximo: `14`)
 - Interface: `Brazilian CNPJ`
 - Exibição: `Brazilian CNPJ`
+
+### CPF ou CNPJ
+
+Para o campo que guarda um ou outro (quem paga pode ser pessoa ou empresa).
+
+- Tipo do campo: `string` (tamanho máximo: `18`, para aceitar também o valor já pontuado)
+- Interface: `Brazilian CPF or CNPJ` — formata como CPF até 11 dígitos e como CNPJ a partir do 12º; guarda só os dígitos e valida o CPF ou o CNPJ pela quantidade
+- Exibição: `Brazilian CPF or CNPJ` — pela quantidade de dígitos: 11 → `123.456.789-01`, 14 → `12.345.678/0001-90`; qualquer outra quantidade aparece como foi guardada, para não esconder um documento mal informado. Aceita o valor com ou sem pontuação. Opção `mask_digits` para esconder os dígitos.
 
 ### Telefone
 

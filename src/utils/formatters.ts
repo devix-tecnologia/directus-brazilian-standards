@@ -174,6 +174,52 @@ export function cleanCNPJ(cnpj: string): string {
 	return cnpj.replace(/\D/g, '');
 }
 
+// CPF or CNPJ Formatter (one field that holds either)
+/**
+ * Formats a stored CPF or CNPJ by its number of digits: 11 is a CPF
+ * (123.456.789-09), 14 is a CNPJ (12.345.678/0001-90). Anything else is
+ * returned as given (trimmed), so a badly typed document is not hidden.
+ */
+export function formatCPFOrCNPJ(value: string | null | undefined): string {
+	if (value === null || value === undefined) return '';
+	const text = String(value).trim();
+	const cleanValue = text.replace(/\D/g, '');
+
+	if (cleanValue.length === 11) return formatCPF(cleanValue);
+	if (cleanValue.length === 14) return formatCNPJ(cleanValue);
+
+	return text;
+}
+
+/**
+ * Mask while typing: up to 11 digits it grows as a CPF, from the 12th digit on
+ * it becomes a CNPJ.
+ */
+export function formatCPFOrCNPJInput(value: string | null | undefined): string {
+	if (!value) return '';
+	const cleanValue = String(value).replace(/\D/g, '');
+
+	if (cleanValue.length === 0) return '';
+	if (cleanValue.length <= 11) return formatCPF(cleanValue);
+
+	return formatCNPJ(cleanValue);
+}
+
+export function isValidCPFOrCNPJ(value: string | null | undefined): boolean {
+	if (!value) return false;
+	const cleanValue = String(value).replace(/\D/g, '');
+
+	if (cleanValue.length === 11) return isValidCPF(cleanValue);
+	if (cleanValue.length === 14) return isValidCNPJ(cleanValue);
+
+	return false;
+}
+
+/** Masks every digit for privacy, keeping the punctuation of the document. */
+export function maskCPFOrCNPJ(value: string | null | undefined): string {
+	return formatCPFOrCNPJ(value).replace(/\d/g, '*');
+}
+
 // Phone Formatter
 export function formatPhone(value: string): string {
 	if (!value) return '';

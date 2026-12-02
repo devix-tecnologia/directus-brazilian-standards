@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-02
+
+### Added
+- **CPF or CNPJ in one field**: `brazilian-cpf-cnpj` interface and `brazilian-cpf-cnpj-display` display. The display formats by the number of digits (11 → CPF `123.456.789-01`, 14 → CNPJ `12.345.678/0001-90`) and shows anything else as stored; it accepts values with or without punctuation. The interface masks as a CPF up to 11 digits and as a CNPJ from the 12th, stores only the digits and validates the CPF or the CNPJ. The CPF and CNPJ displays used on such a field cut or stretch the other document.
+- `formatCPFOrCNPJ`, `formatCPFOrCNPJInput`, `isValidCPFOrCNPJ` and `maskCPFOrCNPJ` helpers, with unit tests.
+
+## [1.7.0] - 2026-12-01
+
+Published as `@devix-tecnologia/directus-brazilian-standards`.
+
 ### Fixed
 - **Currency input reads values the Brazilian way.** `1.500,50`, `1500,5`, `R$ 12` and `10` are read as typed. Before, every keystroke shifted the digits as cents: `1234,5678` became R$ 123.456,78 and `10` became R$ 0,10.
 - **Negative values** can be typed (`-10,50`); the minus sign used to be dropped.

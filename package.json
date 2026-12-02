@@ -1,7 +1,7 @@
 {
 	"name": "@devix-tecnologia/directus-brazilian-standards",
-	"version": "1.7.0",
-	"description": "Fork da Devix do directus-brazilian-standards (moeda corrigida): formatação brasileira para Directus - Moeda (BRL), CEP, CPF/CNPJ e telefone",
+	"version": "1.8.0",
+	"description": "Fork da Devix do directus-brazilian-standards (moeda corrigida): formatação brasileira para Directus - Moeda (BRL), CEP, CPF/CNPJ (também num campo só) e telefone",
 	"keywords": [
 		"directus",
 		"directus-extension",
@@ -98,6 +98,16 @@
 				"type": "display",
 				"name": "brazilian-cnpj-display",
 				"source": "src/displays/cnpj/index.ts"
+			},
+			{
+				"type": "interface",
+				"name": "brazilian-cpf-cnpj",
+				"source": "src/interfaces/cpf-cnpj/index.ts"
+			},
+			{
+				"type": "display",
+				"name": "brazilian-cpf-cnpj-display",
+				"source": "src/displays/cpf-cnpj/index.ts"
 			},
 			{
 				"type": "interface",
